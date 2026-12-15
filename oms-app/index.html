@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Order Management System</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+<!-- ============================================================
+     LOGIN SCREEN
+     Shown first. Hidden once the admin logs in.
+============================================================ -->
+<div class="login-screen" id="loginScreen">
+  <div class="login-visual">
+    <div class="login-brand">
+      <span class="brand-mark">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 7.5 12 3l9 4.5-9 4.5-9-4.5Z"/><path d="M3 12l9 4.5 9-4.5"/><path d="M3 16.5 12 21l9-4.5"/></svg>
+      </span>
+      <div>
+        <strong>Order Management System</strong>
+        <span>Admin Portal</span>
+      </div>
+    </div>
+
+    <div class="login-copy">
+      <h1>Every order.<br />One dashboard.</h1>
+      <p>Track customers, products, orders and invoices from a single place — built with HTML, CSS, JavaScript and browser local storage.</p>
+    </div>
+
+    <ul class="login-features">
+      <li><span>01</span>Live dashboard with sales summary</li>
+      <li><span>02</span>Customer &amp; product management</li>
+      <li><span>03</span>Order creation with automatic billing</li>
+      <li><span>04</span>Printable invoices and reports</li>
+    </ul>
+  </div>
+
+  <div class="login-panel">
+    <div class="login-card">
+      <h2>Admin Login</h2>
+      <p class="login-sub">Sign in to open the dashboard.</p>
+
+      <form id="loginForm" novalidate>
+        <div class="field">
+          <label for="username">Username</label>
+          <input type="text" id="username" name="username" placeholder="Enter username" autocomplete="username" />
+        </div>
+        <div class="field">
+          <label for="password">Password</label>
+          <div class="password-wrap">
+            <input type="password" id="password" name="password" placeholder="Enter password" autocomplete="current-password" />
+            <button type="button" class="password-toggle" id="togglePassword" aria-label="Show password">Show</button>
+          </div>
+        </div>
+
+        <div class="form-error" id="loginError" hidden></div>
+        <button type="submit" class="btn btn-primary btn-block">Login</button>
+      </form>
+
+      <p class="login-hint">Demo credentials — <strong>admin</strong> / <strong>admin123</strong></p>
+    </div>
+  </div>
+</div>
+
+<!-- ============================================================
+     MAIN APPLICATION (shown after login)
+============================================================ -->
+<div class="app" id="appShell" hidden>
+
+  <!-- Sidebar navigation -->
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-brand">
+      <span class="brand-mark">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 7.5 12 3l9 4.5-9 4.5-9-4.5Z"/><path d="M3 12l9 4.5 9-4.5"/><path d="M3 16.5 12 21l9-4.5"/></svg>
+      </span>
+      <div class="sidebar-brand-text">
+        <strong>OMS</strong>
+        <span>Admin Panel</span>
+      </div>
+    </div>
+
+    <nav class="sidebar-nav" aria-label="Main navigation">
+      <a href="#/dashboard" data-route="dashboard">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3" y="3" width="7" height="7" rx="1.6"/><rect x="14" y="3" width="7" height="7" rx="1.6"/><rect x="3" y="14" width="7" height="7" rx="1.6"/><rect x="14" y="14" width="7" height="7" rx="1.6"/></svg>
+        <span>Dashboard</span>
+      </a>
+      <a href="#/customers" data-route="customers">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="9" cy="8" r="3.2"/><path d="M2.8 20a6.2 6.2 0 0 1 12.4 0"/><path d="M17 5.2a3 3 0 0 1 0 5.6M18.5 20a5.6 5.6 0 0 0-2.2-4.4"/></svg>
+        <span>Customers</span>
+      </a>
+      <a href="#/products" data-route="products">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M21 8.2v7.6a1.8 1.8 0 0 1-.9 1.6l-7.2 4a1.8 1.8 0 0 1-1.8 0l-7.2-4a1.8 1.8 0 0 1-.9-1.6V8.2a1.8 1.8 0 0 1 .9-1.6l7.2-4a1.8 1.8 0 0 1 1.8 0l7.2 4a1.8 1.8 0 0 1 .9 1.6Z"/><path d="m3.3 7.3 8.7 4.8 8.7-4.8M12 21.2v-9.1"/></svg>
+        <span>Products</span>
+      </a>
+      <a href="#/orders" data-route="orders">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M3 4h2.2l2.3 11.2A1.8 1.8 0 0 0 9.3 17h8.4a1.8 1.8 0 0 0 1.8-1.4L21 8H6"/><circle cx="9.5" cy="20" r="1.3"/><circle cx="18" cy="20" r="1.3"/></svg>
+        <span>Orders</span>
+      </a>
+      <a href="#/billing" data-route="billing">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M6 2.8h9.5L20 7.3V21a.9.9 0 0 1-1.4.8l-1.8-1.2-1.8 1.2-1.8-1.2L11.4 22l-1.8-1.2L7.8 22 6 20.8Z"/><path d="M9 8h6M9 12h6M9 16h4"/></svg>
+        <span>Billing</span>
+      </a>
+      <a href="#/reports" data-route="reports">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M3.5 20.5h17"/><rect x="5" y="11" width="3.4" height="6.5" rx="1"/><rect x="10.3" y="7" width="3.4" height="10.5" rx="1"/><rect x="15.6" y="3.5" width="3.4" height="14" rx="1"/></svg>
+        <span>Reports</span>
+      </a>
+    </nav>
+
+    <div class="sidebar-foot">
+      <button class="reset-link" id="resetDataBtn" type="button">Reset demo data</button>
+      <p>© 2026 OMS Project</p>
+    </div>
+  </aside>
+
+  <!-- Sidebar overlay for mobile -->
+  <div class="sidebar-overlay" id="sidebarOverlay" hidden></div>
+
+  <div class="main">
+    <!-- Top bar -->
+    <header class="topbar">
+      <button class="icon-btn menu-btn" id="menuBtn" aria-label="Open menu">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+      <div class="topbar-title">
+        <h1 id="pageTitle">Dashboard</h1>
+        <p id="pageSub">Overview of your store</p>
+      </div>
+      <div class="topbar-right">
+        <div class="profile-wrap">
+          <button class="admin-chip" id="profileBtn" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="profileDrop">
+            <span class="avatar">AD</span>
+            <span class="admin-meta"><strong>Administrator</strong><small>admin</small></span>
+            <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+          </button>
+
+          <!-- Profile dropdown: open / close is handled in js/app.js -->
+          <div class="profile-drop" id="profileDrop" hidden>
+            <div class="profile-drop-head">
+              <span class="avatar avatar-soft avatar-lg">AD</span>
+              <div>
+                <strong>Administrator</strong>
+                <small>admin &#183; Admin access</small>
+              </div>
+            </div>
+            <div class="profile-row"><span>Signed in</span><strong id="profileLoginAt">&#8212;</strong></div>
+            <div class="profile-row"><span>Data</span><strong>Local storage</strong></div>
+            <button class="profile-item" id="profileResetBtn" type="button">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/></svg>
+              Reset demo data
+            </button>
+            <button class="profile-item danger" id="profileLogoutBtn" type="button">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M15 17l5-5-5-5M20 12H9M12 20H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h6"/></svg>
+              Logout
+            </button>
+          </div>
+        </div>
+        <button class="btn btn-ghost btn-sm" id="logoutBtn" type="button">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" width="16" height="16"><path d="M15 17l5-5-5-5M20 12H9M12 20H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h6"/></svg>
+          Logout
+        </button>
+      </div>
+    </header>
+
+    <!-- Page content is rendered here by JavaScript -->
+    <main class="view" id="view"></main>
+  </div>
+</div>
+
+<!-- ============================================================
+     REUSABLE MODAL (used for every form and dialog)
+============================================================ -->
+<div class="modal-backdrop" id="modalBackdrop" hidden>
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <header class="modal-head">
+      <h2 id="modalTitle">Title</h2>
+      <button class="modal-close" id="modalClose" aria-label="Close">&times;</button>
+    </header>
+    <div class="modal-body" id="modalBody"></div>
+    <footer class="modal-foot" id="modalFoot"></footer>
+  </div>
+</div>
+
+<!-- Toast notifications -->
+<div class="toasts" id="toasts"></div>
+
+<!-- Hidden container used only while printing an invoice or report -->
+<div id="printArea" class="print-area"></div>
+
+<script src="js/storage.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
